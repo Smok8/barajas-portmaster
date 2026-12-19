@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./OrdagoPueblo.sh</path>
+    <name>Mus del pueblo</name>
+    <desc>Mus del pueblo español a 8 reyes contra la IA: compañero IA y dos rivales IA, envidos, órdago y tanteo a 40. Juego propio en LÖVE de Smok.</desc>
+    <releasedate>20261218T000000</releasedate>
+    <developer>Smok</developer>
+    <publisher>Smok</publisher>
+    <genre>Card game</genre>
+    <image>./ordago-pueblo/cover.png</image>
+  </game>
+</gameList>

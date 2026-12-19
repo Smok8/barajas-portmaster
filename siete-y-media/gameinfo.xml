@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList><game><path>./SieteYMedia.sh</path><name>Siete y media</name>
+<desc>Siete y media con baraja española contra la banca IA: apuestas, fichas, modos y niveles. Juego propio en LÖVE de Smok.</desc>
+<releasedate>20261218T000000</releasedate><developer>Smok</developer><publisher>Smok</publisher><genre>Card game</genre><image>./sieteymedia/cover.png</image></game></gameList>

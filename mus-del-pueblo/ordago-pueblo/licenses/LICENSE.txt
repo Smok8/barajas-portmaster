@@ -1,0 +1,4 @@
+Mus para PortMaster — código y gráficos propios de Smok.
+Licencia MIT: se puede usar, copiar y modificar conservando este aviso.
+La baraja se dibuja por código; no incluye assets de terceros.
+El motor LÖVE 11.5 lo aporta el runtime de PortMaster (zlib).
