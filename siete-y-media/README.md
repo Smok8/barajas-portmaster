@@ -1,5 +1,7 @@
 # Siete y media para PortMaster
 
+![Siete y media](../screenshots/siete-y-media.svg)
+
 Juego propio de Smok en LÖVE 11.5 (runtime incluido en PortMaster).
 
 Baraja española de 40 cartas: las figuras valen 0,5. Apuesta tus fichas,

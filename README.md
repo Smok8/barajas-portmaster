@@ -10,6 +10,12 @@ La idea de la colección: ir sumando juegos de baraja española
 misma base — 3 barajas a elegir (clásica española, minimalista y
 oscura), tutorial dentro del juego y controles de mando de verdad.
 
+## 📸 Capturas
+
+| Mus | Mus del pueblo | Siete y media |
+|---|---|---|
+| ![Mus](screenshots/mus.svg) | ![Mus del pueblo](screenshots/mus-del-pueblo.svg) | ![Siete y media](screenshots/siete-y-media.svg) |
+
 ## 🎴 Los juegos
 
 | Juego | Versión | Qué es | Cómo se juega |
@@ -47,6 +53,7 @@ El **código vive en el repo** y los **zips jugables en Releases**:
 mus/             Mus v3 (código LÖVE + lanzador PortMaster)
 mus-del-pueblo/  Mus del pueblo v1
 siete-y-media/   Siete y media v1
+screenshots/     capturas y portadas de cada juego (SVG 640×480)
 ```
 
 Cada carpeta es el paquete PortMaster tal cual (lanzador `.sh`,

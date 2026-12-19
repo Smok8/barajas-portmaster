@@ -1,5 +1,7 @@
 # 🃏 Mus para PortMaster (v3)
 
+![Mus](../screenshots/mus.svg)
+
 Mus español **a 8 reyes** (los 3 cuentan como reyes y los 2 como ases),
 juego propio en LÖVE 11.5 de Smok. Tú y tu **compañero IA** contra dos
 **rivales IA**, sin conexión. Baraja española dibujada por código en

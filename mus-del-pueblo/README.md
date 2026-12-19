@@ -1,5 +1,7 @@
 # Mus del pueblo para PortMaster
 
+![Mus del pueblo](../screenshots/mus-del-pueblo.svg)
+
 Homenaje jugable al mus pueblerino de los 90, hecho desde cero en LÖVE por Smok. **No contiene código, gráficos, textos ni binario de Órdago (1991)**; los personajes son originales.
 
 ## Qué trae
