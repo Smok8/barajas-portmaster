@@ -14,7 +14,7 @@ oscura), tutorial dentro del juego y controles de mando de verdad.
 
 | Mus | Mus del pueblo | Siete y media |
 |---|---|---|
-| ![Mus](screenshots/mus.svg) | ![Mus del pueblo](screenshots/mus-del-pueblo.svg) | ![Siete y media](screenshots/siete-y-media.svg) |
+| ![Mus](screenshots/mus.png) | ![Mus del pueblo](screenshots/mus-del-pueblo.png) | ![Siete y media](screenshots/siete-y-media.png) |
 
 ## 🎴 Los juegos
 
