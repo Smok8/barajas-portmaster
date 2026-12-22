@@ -80,9 +80,54 @@ con `build.py`; validación con el validador autoinstall del taller.
   Siete y media y avance automático de los tres juegos nuevos,
   con capturas de cada pantalla.
 - El Oracle prueba la lógica; rótulos físicos, audio real de Knulli y
-  legibilidad los confirma la RG40XX H de Smok.
+  legibilidad los confirma la RG40XX H.
 
 ## Pendiente
 
-- Publicada en canal y repo el 2026-12-22 tras el visto bueno en
-  hardware. ROCKNIX sin probar.
+- Veredicto en hardware favorable: la v2 se publicó en canal/repo/índice
+  el 2026-12-22.
+
+## v2.1 — pantalla de carga retro (2026-12-22, noche)
+
+Smok pidió una pantalla de carga al estilo de los juegos antiguos;
+la v2 enviada por el bot no la traía. La v2.1 la añade solo al
+arrancar (sin micro-pantallas al entrar a cada juego, para no alargar
+la navegación):
+
+- Estilo microordenador/cinta dibujado por código, sin shaders ni
+  assets: franjas laterales que corren (rojo/cian y amarillo/azul,
+  como cargando de casete), `LOAD "BARAJAS",8,1`, título, los cuatro
+  ases revelándose por palos (dorso hasta su turno, con la baraja
+  elegida), barra de progreso por bloques de colores, porcentaje,
+  líneas de terminal (`READY.` / `FOUND BARAJAS`), cursor parpadeante
+  y scanlines suaves.
+- Dura 1,9 s; se salta con A o Start a partir de 0,35 s (vale
+  mantener pulsado) y el toque se consume: no se cuela al menú ni
+  entra en un juego. Select+Start sigue saliendo y L1/R1/Select
+  ajustan volumen/silencio durante la carga.
+- La música del menú arranca al terminar la carga, así la generación
+  del tema no congela la animación. Opciones y guardado intactos
+  (mismo `barajas-v2.txt`).
+- Versión visible v2.1 en menú, README, port.json, Barajas.sh y
+  screenshot del paquete; `build.py` genera
+  `barajas-portmaster-v2.1.zip` y comprueba que la pantalla de carga
+  está en el código. La v2 ya enviada se conserva intacta. Zip
+  completo (el autoinstall de PortMaster no admite parche parcial
+  fiable).
+
+### Pruebas v2.1
+
+- El SSH al Oracle quedó bloqueado por egress en la sesión que hizo
+  la v2.1 (403), así que la regresión corrió en local con el mismo
+  LÖVE 11.5, Xvfb 640×480, audio dummy y el mismo harness con mando
+  falso: **52 PASS, FAILS=0**, exit 0. Incluye carga al arrancar,
+  captura a mitad (`shots-v2.1/loading.png`), fin natural de la carga
+  con tema del menú, salto con A y con Start sin entrar en juego, y
+  la regresión completa de los seis juegos (menú, barajas, volumen,
+  tutorial/ayudas, partidas automáticas).
+- Captura del menú posterior en `shots-v2.1/menu.png` (también es el
+  `screenshot.png` del paquete).
+- Validador autoinstall del taller sobre el zip v2.1: ver informe.
+- Veredicto en la RG40XX H favorable («Chulísimo»): la v2.1 sustituye
+  a la v2 en el canal y se suma como release v2.1, conservando la v2.
+  En el futuro se meterán más juegos sobre el mismo núcleo.

@@ -24,12 +24,13 @@ Notas de la casa:
 - Para probar en escritorio: `love <carpeta>/gamedata` con LÖVE 11.5,
   o el zip en `ports/autoinstall` de una consola con PortMaster.
 
-## Barajas v2 (paquete único)
+## Barajas v2 / v2.1 (paquete único)
 
-La v2 vive en `barajas-v2/`: un solo paquete LÖVE con núcleo
+La v2.1 vive en `barajas-v2/` (la v2 era el mismo paquete sin la
+pantalla de carga retro): un solo paquete LÖVE con núcleo
 compartido (`barajas/gamedata/main.lua`) y un módulo por juego en
 `barajas/gamedata/games/` (mus, pueblo, siete, nuevos). El zip de la
-release v2 se hace comprimiendo el contenido de `barajas-v2/` en la
+release v2.1 se hace comprimiendo el contenido de `barajas-v2/` en la
 raíz del zip, sin el `COMO-SE-HIZO.md` de la carpeta. Antes de
 publicar: validador autoinstall de la casa y regresión LÖVE 640×480
 con mando falso recorriendo menú y los seis juegos.

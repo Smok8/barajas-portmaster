@@ -1,3 +1,23 @@
+# Release v2.1 — Barajas v2.1 para PortMaster
+
+Como la v2, con pantalla de carga retro al arrancar estilo
+microordenador de cinta: franjas laterales, `LOAD "BARAJAS",8,1`, los
+cuatro ases revelándose, barra de bloques con porcentaje y `READY.`
+Dura 1,9 s y se salta con A o Start; la música del menú entra al
+acabar la carga. Seis juegos: Mus, Mus del pueblo, Siete y media,
+Brisca, Escoba y Cinquillo, con menú, música en todos y cinco barajas
+dibujadas por código.
+
+| Zip | MD5 |
+|---|---|
+| `barajas-portmaster-v2.1.zip` | `854f068f8bfad50b93c217aea092b900` |
+
+Instalación: copia el zip en `ports/autoinstall`, abre PortMaster y
+se instala solo (runtime `love_11.5`). Probado en RG40XX H/Knulli;
+ROCKNIX sin probar. La release v2 se conserva debajo.
+
+---
+
 # Release v2 — Barajas v2 para PortMaster
 
 Seis juegos de baraja española en un solo paquete con menú principal:

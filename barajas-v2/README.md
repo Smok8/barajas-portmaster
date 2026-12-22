@@ -1,4 +1,4 @@
-# Barajas v2 para PortMaster 🃏
+# Barajas v2.1 para PortMaster 🃏
 
 Seis juegos de baraja española contra la IA en un solo paquete, con menú
 principal: **Mus**, **Mus del pueblo**, **Siete y media**, **Brisca**,
@@ -6,7 +6,12 @@ principal: **Mus**, **Mus del pueblo**, **Siete y media**, **Brisca**,
 de terceros: las cartas se dibujan por código y la música se genera por
 código, un tema por juego.
 
-## Qué trae la v2
+## Qué trae la v2.1
+
+- **Pantalla de carga retro al arrancar**, estilo microordenador de
+  cinta: franjas laterales que corren, `LOAD "BARAJAS"`, los cuatro
+  ases revelándose, barra de progreso por bloques y `READY.` al final.
+  Dura unos 2 segundos y se salta con **A** o **Start**.
 
 - Menú principal que centraliza los seis juegos; **B** en el título de
   cada juego vuelve al menú.
@@ -22,14 +27,15 @@ código, un tema por juego.
 
 ## Instalación
 
-Copia `barajas-portmaster-v2.zip` en `ports/autoinstall` y abre
+Copia `barajas-portmaster-v2.1.zip` en `ports/autoinstall` y abre
 PortMaster. Probado en RG40XX H con Knulli; debería ir en cualquier
 consola PortMaster con runtime LÖVE 11.5 (640×480).
 
 ## Controles (rótulos físicos H700)
 
 - **Cruceta**: elegir juego, modo y carta.
-- **A**: confirmar / jugar. **B**: atrás; en el título de un juego,
+- **A**: confirmar / jugar; en la pantalla de carga, saltarla
+  (también con **Start**). **B**: atrás; en el título de un juego,
   volver al menú principal.
 - **X**: cambiar de baraja (en el menú y en el título de cada juego).
 - **Y**: tutorial / ayuda en cada juego.

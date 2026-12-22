@@ -1,4 +1,7 @@
--- Barajas v2 para PortMaster (LÖVE 11.5) — colección propia de Smok.
+-- Barajas v2.1 para PortMaster (LÖVE 11.5) — colección propia de Smok.
+-- v2.1: pantalla de carga retro al arrancar (pedida el
+-- 2026-12-22; la v2 salió sin ella). Estilo microordenador/cinta,
+-- dibujada por código, ~1,9 s y saltable con A/Start.
 -- Seis juegos de baraja española en un paquete: Mus, Mus del pueblo,
 -- Siete y media, Brisca, Escoba y Cinquillo. Núcleo compartido: menú,
 -- 5 barajas dibujadas por código, música generada por código por juego
@@ -528,7 +531,7 @@ local function drawMenu()
   setColor(0.72, 0.52, 0.16); love.graphics.ellipse("fill", W / 2, 262, 316, 205)
   setColor(0.07, 0.32, 0.16); love.graphics.ellipse("fill", W / 2, 262, 310, 199)
   setColor(1, 0.9, 0.5); text("BARAJAS", 0, 14, B.fonts.title, "center", W)
-  setColor(1, 1, 1); text("Seis juegos de baraja española · v2", 0, 84, B.fonts.mid, "center", W)
+  setColor(1, 1, 1); text("Seis juegos de baraja española · v2.1", 0, 84, B.fonts.mid, "center", W)
   for i, g in ipairs(GAMES) do
     local col, row = (i - 1) % 2, math.floor((i - 1) / 2)
     local x, y = 56 + col * 272, 118 + row * 96
@@ -546,6 +549,91 @@ local function drawMenu()
   text(B.musicLabel() .. " · Select+Start sale", 0, 442, B.fonts.small, "center", W)
 end
 
+-- Pantalla de carga retro (v2.1) --------------------------------------------
+-- Guiño a los microordenadores de cinta: franjas laterales que corren
+-- (como al cargar de casete), LOAD "BARAJAS", cartas de los cuatro palos
+-- que se van revelando, barra de progreso por bloques y READY. al final.
+-- Todo dibujado por código, sin shaders ni assets. Dura ~1,9 s, se puede
+-- saltar con A/Start pasado un instante, y la música del menú arranca al
+-- terminar (así la generación del tema no congela la animación).
+local LOAD_SECS, LOAD_SKIP_AFTER = 1.9, 0.35
+local loadingT = nil
+local function startLoading() loadingT = 0 end
+local function finishLoading(skipped)
+  loadingT = nil
+  playTheme("menu")
+  print("[barajas] carga " .. (skipped and "saltada" or "completa") .. ", menú principal")
+end
+
+local function drawLoading()
+  local t = loadingT or 0
+  local p = math.min(1, t / LOAD_SECS)
+  -- franjas de cinta en los laterales, corriendo hacia abajo
+  local phase = math.floor(t / 0.4) % 2
+  local stripeCols = phase == 0 and { { 0.85, 0.15, 0.15 }, { 0.20, 0.80, 0.85 } }
+                                or { { 0.95, 0.80, 0.15 }, { 0.15, 0.30, 0.85 } }
+  local bandH, off = 16, math.floor(t * 140) % 32
+  for side = 0, 1 do
+    local x = side == 0 and 0 or W - 30
+    for y = -32, H, bandH do
+      local c = stripeCols[math.floor((y + off) / bandH) % 2 + 1]
+      setColor(c[1], c[2], c[3])
+      love.graphics.rectangle("fill", x, y + off, 30, bandH)
+    end
+  end
+  -- pantalla del microordenador
+  setColor(0.04, 0.04, 0.20); love.graphics.rectangle("fill", 30, 0, W - 60, H)
+  setColor(0.45, 0.55, 1.0); love.graphics.setLineWidth(3)
+  love.graphics.rectangle("line", 42, 14, W - 84, H - 28)
+  love.graphics.setLineWidth(1)
+  setColor(0.45, 1.0, 0.55)
+  text('LOAD "BARAJAS",8,1', 58, 30, B.fonts.mid)
+  text("64K", W - 98, 30, B.fonts.mid)
+  setColor(1, 0.85, 0.20); text("BARAJAS", 0, 56, B.fonts.title, "center", W)
+  setColor(1, 1, 1); text("Seis juegos de baraja española", 0, 122, B.fonts.mid, "center", W)
+  -- los cuatro ases se revelan según avanza la carga
+  local revealAt = { 0.15, 0.38, 0.61, 0.84 }
+  for suit = 1, 4 do
+    local x = 145 + (suit - 1) * 92
+    if p >= revealAt[suit] then B.drawCard(x, 158, 74, 96, { suit = suit, rank = 1 }, true)
+    else B.drawCard(x, 158, 74, 96, nil, false) end
+  end
+  -- barra de progreso por bloques, como los de cinta
+  local bx, bw, blocks = 110, 420, 24
+  local filled = math.floor(p * blocks + 0.0001)
+  setColor(1, 1, 1); love.graphics.rectangle("line", bx - 3, 283, bw + 6, 32)
+  local blockCols = { { 0.85, 0.62, 0.05 }, { 0.80, 0.20, 0.25 }, { 0.25, 0.45, 0.90 }, { 0.15, 0.65, 0.30 } }
+  for i = 1, blocks do
+    if i <= filled then
+      local c = blockCols[(i - 1) % 4 + 1]
+      setColor(c[1], c[2], c[3])
+      love.graphics.rectangle("fill", bx + (i - 1) * bw / blocks + 1, 286, bw / blocks - 2, 26)
+    end
+  end
+  local status
+  if p < 0.12 then status = 'SEARCHING FOR "BARAJAS"'
+  elseif p < 0.92 then status = "LOADING" .. string.rep(".", math.floor(t * 3) % 4)
+  else status = "READY." end
+  setColor(0.45, 1.0, 0.55)
+  text(status .. "   " .. math.floor(p * 100) .. "%", 0, 328, B.fonts.big, "center", W)
+  -- líneas de terminal que van apareciendo
+  local lines = { "READY." }
+  if p > 0.08 then lines[#lines + 1] = 'LOAD "BARAJAS"' end
+  if p > 0.30 then lines[#lines + 1] = "FOUND BARAJAS" end
+  if p > 0.92 then lines[#lines + 1] = "READY." end
+  for i, s in ipairs(lines) do text(s, 58, 362 + (i - 1) * 20, B.fonts.small) end
+  if math.floor(t * 2) % 2 == 0 then -- cursor parpadeante
+    love.graphics.rectangle("fill", 58, 362 + #lines * 20, 10, 14)
+  end
+  if t >= LOAD_SKIP_AFTER then
+    setColor(1, 1, 1, 0.65 + 0.35 * math.sin(t * 5))
+    text("A / START · SALTAR", 0, 442, B.fonts.small, "center", W)
+  end
+  -- scanlines suaves de CRT, sin shaders
+  setColor(0, 0, 0, 0.10)
+  for y = 0, H - 1, 4 do love.graphics.rectangle("fill", 30, y, W - 60, 1) end
+end
+
 function love.load()
   math.randomseed(os.time())
   B.fonts.small = love.graphics.newFont(14)
@@ -557,8 +645,8 @@ function love.load()
           "axes=" .. j:getAxisCount(), "hats=" .. j:getHatCount())
   end
   loadOpts()
-  playTheme("menu")
-  print("[barajas] Barajas v2, 640x480, baraja=" .. B.DECKS[deckIdx].id
+  startLoading() -- la música del menú arranca al terminar la carga
+  print("[barajas] Barajas v2.1, 640x480, baraja=" .. B.DECKS[deckIdx].id
         .. " vol=" .. music.vol .. " muted=" .. tostring(music.muted))
 end
 
@@ -567,6 +655,12 @@ function love.update(dt)
   local pr = B.poll()
   if B.held.select and B.held.start then love.event.quit(); return end
   musicKeys(pr)
+  if loadingT then
+    loadingT = loadingT + math.min(dt, 0.05)
+    if (B.held.a or B.held.start) and loadingT >= LOAD_SKIP_AFTER then finishLoading(true)
+    elseif loadingT >= LOAD_SECS then finishLoading(false) end
+    return -- el toque que salta se consume aquí, no entra en el menú
+  end
   if not current then
     if pr.left or pr.right then menuSel = menuSel + (menuSel % 2 == 1 and 1 or -1); B.sfx("select")
     elseif pr.up then menuSel = (menuSel - 3) % 6 + 1; B.sfx("select")
@@ -583,6 +677,7 @@ function love.update(dt)
 end
 
 function love.draw()
+  if loadingT then drawLoading(); return end
   if not current then drawMenu(); return end
   current.draw()
   local _, screen = current.getState()
@@ -600,4 +695,6 @@ _G.BARAJAS_API = {
   menuSel = function() return menuSel end,
   setDeck = B.setDeck, deckIndex = B.deckIndex,
   music = function() return music end,
+  loading = function() return loadingT and (loadingT / LOAD_SECS) or nil end,
+  showLoading = startLoading,
 }
