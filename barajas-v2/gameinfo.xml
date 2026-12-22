@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gameList>
+  <game>
+    <path>./Barajas.sh</path>
+    <name>Barajas</name>
+    <desc>Seis juegos de baraja española contra la IA en un paquete: Mus, Mus del pueblo, Siete y media, Brisca, Escoba y Cinquillo. Menú principal, 5 barajas dibujadas y música en cada juego. Colección propia en LÖVE de Smok.</desc>
+    <releasedate>20261222T000000</releasedate>
+    <developer>Smok</developer>
+    <publisher>Smok</publisher>
+    <genre>Card game</genre>
+    <image>./barajas/cover.png</image>
+  </game>
+</gameList>

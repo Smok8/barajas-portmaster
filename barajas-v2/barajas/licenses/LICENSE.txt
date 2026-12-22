@@ -1,0 +1,5 @@
+Barajas v2 para PortMaster — código, gráficos y música propios de Smok.
+Licencia MIT: se puede usar, copiar y modificar conservando este aviso.
+Las barajas se dibujan por código y la música se genera por código;
+no incluye assets de terceros ni diseños de barajas comerciales.
+El motor LÖVE 11.5 lo aporta el runtime de PortMaster (zlib).

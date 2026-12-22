@@ -55,3 +55,12 @@ Más juegos de baraja española sobre la misma base (candidatos
 naturales: brisca, tute, escoba, cinquillo…), señas también en el Mus
 clásico, sonido en el mus y mejoras de IA. Cada juego nuevo entra como
 carpeta propia con su README de cómo se juega y su cómo se hizo.
+
+## Barajas v2 (2026-12-22)
+
+La colección pasó a un solo paquete con menú principal y núcleo
+compartido, sumando Brisca, Escoba y Cinquillo, música normalizada en
+todos los juegos y dos barajas nuevas (del taller y fiesta). Detalle
+completo, arquitectura y pruebas en
+[barajas-v2/COMO-SE-HIZO.md](barajas-v2/COMO-SE-HIZO.md). Las carpetas
+y zips anteriores se conservan tal cual.

@@ -1,3 +1,20 @@
+# Release v2 — Barajas v2 para PortMaster
+
+Seis juegos de baraja española en un solo paquete con menú principal:
+Mus, Mus del pueblo, Siete y media, Brisca, Escoba y Cinquillo.
+Música generada por código en todos los juegos, cinco barajas
+dibujadas por código y volumen/silencio compartidos y guardados.
+
+| Zip | MD5 |
+|---|---|
+| `barajas-portmaster-v2.zip` | `42cd5279a43ade593d52d83438c51306` |
+
+Instalación: copia el zip en `ports/autoinstall`, abre PortMaster y
+se instala solo (runtime `love_11.5`). Probado en RG40XX H/Knulli;
+ROCKNIX sin probar.
+
+---
+
 # Release v1 — Barajas para PortMaster
 
 Primera release de la colección: tres juegos de cartas españoles

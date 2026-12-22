@@ -1,72 +1,101 @@
-# 🃏 Barajas para PortMaster
+# 🃏 Barajas v2 para PortMaster
 
-Juegos de cartas españoles propios de **Smok** en **LÖVE 11.5** para
-consolas PortMaster (probados pensando en la RG40XX H, 640×480, mando):
-baraja española dibujada por código, sin assets de terceros, sin
-conexión y con IA para jugar solo. Código y gráficos **MIT**.
+![Portada de Barajas v2](screenshots/barajas-v2-cover.png)
 
-La idea de la colección: ir sumando juegos de baraja española
-(tradicionales y de pueblo) y mejorar los que ya están, todos con la
-misma base — 3 barajas a elegir (clásica española, minimalista y
-oscura), tutorial dentro del juego y controles de mando de verdad.
+Seis juegos de cartas españoles propios de **Smok** en **LÖVE 11.5**
+para consolas PortMaster, en un solo paquete con menú principal:
+**Mus**, **Mus del pueblo**, **Siete y media**, **Brisca**, **Escoba**
+y **Cinquillo**. Baraja española dibujada por código, música generada
+por código, sin assets de terceros, sin conexión y con IA para jugar
+solo. Código, gráficos y música **MIT**.
+
+Probado en RG40XX H con Knulli (640×480, mando). ROCKNIX sin probar.
 
 ## 📸 Capturas
 
-| Mus | Mus del pueblo | Siete y media |
-|---|---|---|
-| ![Mus](screenshots/mus.png) | ![Mus del pueblo](screenshots/mus-del-pueblo.png) | ![Siete y media](screenshots/siete-y-media.png) |
+| Menú principal | Brisca | Escoba |
+| :---: | :---: | :---: |
+| [![Menú](screenshots/barajas-v2-menu.png)](screenshots/barajas-v2-menu.png) | [![Brisca](screenshots/barajas-v2-brisca.png)](screenshots/barajas-v2-brisca.png) | [![Escoba](screenshots/barajas-v2-escoba.png)](screenshots/barajas-v2-escoba.png) |
+| **Cinquillo** | **Las cinco barajas** | **Portada** |
+| [![Cinquillo](screenshots/barajas-v2-cinquillo.png)](screenshots/barajas-v2-cinquillo.png) | [![Barajas](screenshots/barajas-v2-barajas.png)](screenshots/barajas-v2-barajas.png) | [![Portada](screenshots/barajas-v2-cover.png)](screenshots/barajas-v2-cover.png) |
+
+Capturas reales del paquete v2 en regresión LÖVE 640×480 con mando
+falso; la portada va dibujada por código.
+
+## ✨ Qué trae la v2
+
+- **Menú principal único** que centraliza los seis juegos; **B** en el
+  título de cada juego vuelve al menú, sin salir del paquete.
+- **Tres juegos nuevos**: Brisca (bazas y triunfo, a pasar de 60),
+  Escoba (capturar sumando 15, partida a 11 puntos) y Cinquillo
+  (secuencias por palo, tú contra tres IA, empieza el 5 de oros).
+  Cada uno con modos, ayuda con **Y** y consejo con **X**.
+- **Mus, Mus del pueblo y Siete y media** reutilizados como módulos
+  sin tocar su lógica: modos, IA, tutoriales y tanteos intactos.
+- **Música en todos los juegos**: un tema generado por código por
+  juego, normalizado para que se oiga bien —la de Siete y media
+  sonaba bajita—, más efectos de jugar, repartir, ganar y perder.
+  **L1/R1** volumen y **Select** silencio, guardado entre sesiones.
+- **Cinco barajas dibujadas por código**: clásica española,
+  minimalista, oscura y dos nuevas, **del taller** (madera y fieltro)
+  y **fiesta** (colores y confeti). Figuras —sota, caballo y rey—
+  más trabajadas y pips con disposición tradicional. La elección se
+  guarda y vale para todos los juegos.
 
 ## 🎴 Los juegos
 
-| Juego | Versión | Qué es | Cómo se juega |
-|---|---|---|---|
-| [Mus](mus/README.md) | v3 | Mus a 8 reyes: tú y tu compañero IA contra dos rivales IA. 5 modos (Aprende jugando, Clásico 8/4 reyes, Rápido, Sin mus), IA Fácil/Normal/Pro y tutorial. | [mus/README.md](mus/README.md) |
-| [Mus del pueblo](mus-del-pueblo/README.md) | v1 | Mus pueblerino con 8 personajes originales, torneo semifinal/final, partidas a 3 o 5 juegos y señas del compañero. Homenaje inspirado en el mus de los 90, sin código ni assets de ningún juego comercial. | [mus-del-pueblo/README.md](mus-del-pueblo/README.md) |
-| [Siete y media](siete-y-media/README.md) | v1 | Siete y media contra la banca IA: apuestas con fichas, doblar, 7,5 exacto paga doble, modos y música generada por código. | [siete-y-media/README.md](siete-y-media/README.md) |
+| Juego | Qué es |
+|---|---|
+| Mus | Mus a 8 reyes: tú y tu compañero IA contra dos rivales IA, envidos y órdago. |
+| Mus del pueblo | Mus pueblerino con 8 personajes originales, torneo y señas del compañero. |
+| Siete y media | Contra la banca IA: apuestas con fichas, doblar y 7,5 exacto que paga doble. |
+| Brisca | Bazas y triunfo contra la IA; valores As 11, Tres 10, Rey 4, Caballo 3, Sota 2. |
+| Escoba | Captura de la mesa sumando 15 (sota 8, caballo 9, rey 10), escobas y puntos por cartas, oros y sietes. |
+| Cinquillo | Secuencias por palo contra tres IA; quien no puede poner, pasa. |
+
+Cada juego explica sus reglas en su tutorial (**Y**) y en pantalla
+durante la partida.
 
 ## 📦 Instalación
 
-Descarga el zip del juego que quieras desde
+Descarga `barajas-portmaster-v2.zip` desde
 [Releases](../../releases), cópialo en `ports/autoinstall` de la SD,
 abre PortMaster y se instala solo. Usa el runtime `love_11.5` que ya
 trae PortMaster: no hay que instalar nada más.
 
-Zips de la primera release y sus MD5 en [RELEASE.md](RELEASE.md).
+Las releases anteriores (Mus v3, Mus del pueblo v1 y Siete y media
+v1 en zips separados) se conservan en Releases y en sus carpetas.
 
 ## 🎮 Controles (rótulos físicos H700)
 
-Comunes a la colección, con matices por juego en su README:
-
-- **Cruceta**: elegir carta, modo, compañero o apuesta.
-- **A**: confirmar / pedir carta / marcar para descartar.
-- **B**: atrás / paso / no quiero / plantarse.
-- **X**: envido/quiero en el mus; doblar en siete y media; en el título,
-  elegir baraja.
-- **Y**: órdago en el mus; en el título, tutorial.
-- **Select+Start**: salir.
+- **Cruceta**: elegir juego, modo y carta.
+- **A**: confirmar / jugar. **B**: atrás; en el título de un juego,
+  volver al menú principal.
+- **X**: cambiar de baraja en el menú y en el título; consejo en los
+  juegos nuevos.
+- **Y**: tutorial / ayuda en cada juego.
+- **L1/R1**: volumen de la música. **Select**: silencio.
+- **Select+Start**: salir del paquete.
 
 ## 🗂️ Estructura del repo
 
 El **código vive en el repo** y los **zips jugables en Releases**:
 
 ```text
-mus/             Mus v3 (código LÖVE + lanzador PortMaster)
-mus-del-pueblo/  Mus del pueblo v1
-siete-y-media/   Siete y media v1
-screenshots/     capturas y portadas de cada juego (SVG 640×480)
+barajas-v2/      paquete v2 único (seis juegos, menú y núcleo)
+mus/             Mus v3 (versión anterior, conservada)
+mus-del-pueblo/  Mus del pueblo v1 (conservada)
+siete-y-media/   Siete y media v1 (conservada)
+screenshots/     capturas y portadas
 ```
 
-Cada carpeta es el paquete PortMaster tal cual (lanzador `.sh`,
-`port.json`, `gameinfo.xml` y `gamedata/` con `main.lua`), más su
-README de cómo se juega y su `COMO-SE-HIZO.md` con el proceso, las
-pruebas y los límites honestos de la IA. Para añadir un juego nuevo:
-carpeta nueva con la misma estructura y fila en la tabla de arriba.
-
-Cómo se empaqueta cada zip: [BUILD.md](BUILD.md). ·
-Cómo se hizo la colección: [COMO-SE-HIZO.md](COMO-SE-HIZO.md).
+Cómo se hizo la v2: [barajas-v2/COMO-SE-HIZO.md](barajas-v2/COMO-SE-HIZO.md).
+Cómo se empaqueta: [BUILD.md](BUILD.md). ·
+Releases y MD5: [RELEASE.md](RELEASE.md).
 
 ## 📜 Licencia
 
-MIT (ver [LICENSE](LICENSE)). La baraja y los personajes se dibujan
-por código; no se incluye ningún asset de terceros. El motor LÖVE 11.5
-lo aporta el runtime de PortMaster (zlib).
+MIT (ver [LICENSE](LICENSE)). La baraja, los personajes y la música
+se generan por código; no se incluye ningún asset de terceros ni
+diseños de barajas comerciales. El motor LÖVE 11.5 lo aporta el
+runtime de PortMaster (zlib).
