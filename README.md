@@ -1,54 +1,67 @@
-# 🃏 Barajas v2.1 para PortMaster
+# 🃏 Barajas v3 para PortMaster
 
-![Portada de Barajas v2.1](screenshots/barajas-v2-cover.png)
+![Portada de Barajas v3](screenshots/barajas-v3-cover.png)
 
-Seis juegos de cartas españoles propios de **Smok** en **LÖVE 11.5**
+Diez juegos de cartas españoles propios de **Smok** en **LÖVE 11.5**
 para consolas PortMaster, en un solo paquete con menú principal:
-**Mus**, **Mus del pueblo**, **Siete y media**, **Brisca**, **Escoba**
-y **Cinquillo**. Baraja española dibujada por código, música generada
-por código, sin assets de terceros, sin conexión y con IA para jugar
-solo. Código, gráficos y música **MIT**.
+**Mus**, **Mus del pueblo**, **Siete y media**, **Brisca**, **Escoba**,
+**Cinquillo**, **Tute**, **Chinchón**, **Pocha** y **Burro**. Baraja
+española dibujada por código, música generada por código, sin assets
+de terceros, sin conexión y con IA para jugar solo. Código, gráficos
+y música **MIT**.
 
 Probado en RG40XX H con Knulli (640×480, mando). ROCKNIX sin probar.
 
+📦 **Descarga directa:**
+[barajas-portmaster-v3.zip](https://github.com/Smok8/barajas-portmaster/releases/download/v3/barajas-portmaster-v3.zip)
+· [Release v3](https://github.com/Smok8/barajas-portmaster/releases/tag/v3)
+
 ## 📸 Capturas
 
-| Carga retro v2.1 | Menú principal | Brisca |
+| Menú de diez juegos | Tute | Chinchón |
 | :---: | :---: | :---: |
-| [![Carga retro](screenshots/barajas-v2-loading.png)](screenshots/barajas-v2-loading.png) | [![Menú](screenshots/barajas-v2-menu.png)](screenshots/barajas-v2-menu.png) | [![Brisca](screenshots/barajas-v2-brisca.png)](screenshots/barajas-v2-brisca.png) |
-| **Escoba** | **Cinquillo** | **Las cinco barajas** |
-| [![Escoba](screenshots/barajas-v2-escoba.png)](screenshots/barajas-v2-escoba.png) | [![Cinquillo](screenshots/barajas-v2-cinquillo.png)](screenshots/barajas-v2-cinquillo.png) | [![Barajas](screenshots/barajas-v2-barajas.png)](screenshots/barajas-v2-barajas.png) |
+| [![Menú](screenshots/barajas-v3-menu.png)](screenshots/barajas-v3-menu.png) | [![Tute](screenshots/barajas-v3-tute.png)](screenshots/barajas-v3-tute.png) | [![Chinchón](screenshots/barajas-v3-chinchon.png)](screenshots/barajas-v3-chinchon.png) |
+| **Pocha** | **Burro** | **Carga retro** |
+| [![Pocha](screenshots/barajas-v3-pocha.png)](screenshots/barajas-v3-pocha.png) | [![Burro](screenshots/barajas-v3-burro.png)](screenshots/barajas-v3-burro.png) | [![Carga retro](screenshots/barajas-v3-loading.png)](screenshots/barajas-v3-loading.png) |
 
-Capturas reales del paquete v2.1 en regresión LÖVE 640×480 con mando
+Capturas reales del paquete v3 en regresión LÖVE 640×480 con mando
 falso; la portada va dibujada por código.
 
-## ✨ Qué trae la v2.1
+## ✨ Qué trae la v3
 
-- **Pantalla de carga retro al arrancar** 📼, estilo microordenador de
-  cinta: franjas laterales que corren, `LOAD "BARAJAS",8,1`, los cuatro
-  ases revelándose, barra de progreso por bloques con porcentaje y
-  `READY.` Dura 1,9 s, se salta con **A** o **Start** sin que el toque
-  se cuele al menú, y la música entra al acabar la carga.
+- **Cuatro juegos nuevos**, cada uno con modo guiado con consejos,
+  modo clásico, ayuda con **Y**, consejo con **X** y tema propio:
+  - **Tute**: asistir, montar y fallar con obligación completa y
+    cartas legales marcadas, cantes de 40/20 y tute con los 4 Reyes
+    o Caballos.
+  - **Chinchón**: robar de mazo o descarte, ligadas detectadas y
+    marcadas, cerrar con 5 o menos, a 100 se pierde y escalera de
+    7 = chinchón.
+  - **Pocha**: tú contra 3 IA pidiendo bazas, manos de 1 a 6 cartas
+    y vuelta, con la regla de que el último pedido no puede cuadrar.
+  - **Burro**: juntar 4 iguales pasando carta a la izquierda todos
+    a la vez, rondas a 3.
+- **Menú principal rediseñado** en rejilla 2×5: los diez juegos a la
+  vista sin scroll, con carta, descripción y veces abierto.
+- **Melodías el doble de largas**: temas de 32 s (antes 16) con la
+  melodía desarrollada en cuatro frases que varían; temas nuevos
+  para los cuatro juegos.
+- Se conserva la **pantalla de carga retro** de la v2.1 y las
+  opciones guardadas (baraja, volumen y silencio) de versiones
+  anteriores.
 
-## ✨ Qué trajo la v2
+## ✨ Qué trajeron la v2.1 y la v2
 
-- **Menú principal único** que centraliza los seis juegos; **B** en el
-  título de cada juego vuelve al menú, sin salir del paquete.
-- **Tres juegos nuevos**: Brisca (bazas y triunfo, a pasar de 60),
-  Escoba (capturar sumando 15, partida a 11 puntos) y Cinquillo
-  (secuencias por palo, tú contra tres IA, empieza el 5 de oros).
-  Cada uno con modos, ayuda con **Y** y consejo con **X**.
-- **Mus, Mus del pueblo y Siete y media** reutilizados como módulos
-  sin tocar su lógica: modos, IA, tutoriales y tanteos intactos.
-- **Música en todos los juegos**: un tema generado por código por
-  juego, normalizado para que se oiga bien —la de Siete y media
-  sonaba bajita—, más efectos de jugar, repartir, ganar y perder.
+- **Pantalla de carga retro al arrancar** 📼 (v2.1), estilo
+  microordenador de cinta: 1,9 s, se salta con **A** o **Start**.
+- **Menú principal único** (v2) que centraliza los juegos; **B** en
+  el título de cada juego vuelve al menú, sin salir del paquete.
+- **Brisca, Escoba y Cinquillo** (v2), con modos, ayuda y consejo.
+- **Música en todos los juegos**, normalizada, con efectos;
   **L1/R1** volumen y **Select** silencio, guardado entre sesiones.
-- **Cinco barajas dibujadas por código**: clásica española,
-  minimalista, oscura y dos nuevas, **del taller** (madera y fieltro)
-  y **fiesta** (colores y confeti). Figuras —sota, caballo y rey—
-  más trabajadas y pips con disposición tradicional. La elección se
-  guarda y vale para todos los juegos.
+- **Cinco barajas dibujadas por código**: clásica, minimalista,
+  oscura, del taller y fiesta. La elección se guarda y vale para
+  todos los juegos.
 
 ## 🎴 Los juegos
 
@@ -60,27 +73,30 @@ falso; la portada va dibujada por código.
 | Brisca | Bazas y triunfo contra la IA; valores As 11, Tres 10, Rey 4, Caballo 3, Sota 2. |
 | Escoba | Captura de la mesa sumando 15 (sota 8, caballo 9, rey 10), escobas y puntos por cartas, oros y sietes. |
 | Cinquillo | Secuencias por palo contra tres IA; quien no puede poner, pasa. |
+| Tute | Obligación de asistir/montar/fallar, cantes de 40/20 y tute de Reyes o Caballos. |
+| Chinchón | Ligar escaleras y tríos, cerrar con 5 o menos; a 100 se pierde. |
+| Pocha | Pedir bazas contra 3 IA, manos de 1 a 6 y vuelta. |
+| Burro | Juntar 4 iguales pasando carta a la izquierda, rondas a 3. |
 
 Cada juego explica sus reglas en su tutorial (**Y**) y en pantalla
 durante la partida.
 
 ## 📦 Instalación
 
-Descarga `barajas-portmaster-v2.1.zip` desde
+Descarga `barajas-portmaster-v3.zip` desde
 [Releases](../../releases), cópialo en `ports/autoinstall` de la SD,
 abre PortMaster y se instala solo. Usa el runtime `love_11.5` que ya
 trae PortMaster: no hay que instalar nada más.
 
-Las releases anteriores (v2 sin pantalla de carga, y Mus v3,
+Las releases anteriores (v2.1 y v2 con seis juegos, y Mus v3,
 Mus del pueblo v1 y Siete y media v1 en zips separados) se conservan
 en Releases y en sus carpetas.
 
 ## 🎮 Controles (rótulos físicos H700)
 
-- **Cruceta**: elegir juego, modo y carta.
+- **Cruceta**: elegir juego, modo, carta o pedido.
 - **A**: confirmar / jugar; en la carga, saltarla (también **Start**).
-  **B**: atrás; en el título de un juego,
-  volver al menú principal.
+  **B**: atrás; en el título de un juego, volver al menú principal.
 - **X**: cambiar de baraja en el menú y en el título; consejo en los
   juegos nuevos.
 - **Y**: tutorial / ayuda en cada juego.
@@ -92,16 +108,20 @@ en Releases y en sus carpetas.
 El **código vive en el repo** y los **zips jugables en Releases**:
 
 ```text
-barajas-v2/      paquete v2.1 único (seis juegos, menú y núcleo)
+barajas-v3/      paquete v3 único (diez juegos, menú y núcleo)
+barajas-v2/      paquete v2.1 (seis juegos, conservado)
 mus/             Mus v3 (versión anterior, conservada)
 mus-del-pueblo/  Mus del pueblo v1 (conservada)
 siete-y-media/   Siete y media v1 (conservada)
 screenshots/     capturas y portadas
 ```
 
+Cómo se hizo la v3: [barajas-v3/COMO-SE-HIZO.md](barajas-v3/COMO-SE-HIZO.md).
 Cómo se hicieron la v2 y la v2.1: [barajas-v2/COMO-SE-HIZO.md](barajas-v2/COMO-SE-HIZO.md).
 Cómo se empaqueta: [BUILD.md](BUILD.md). ·
 Releases y MD5: [RELEASE.md](RELEASE.md).
+
+En el futuro se meterán más juegos sobre el mismo núcleo.
 
 ## 📜 Licencia
 

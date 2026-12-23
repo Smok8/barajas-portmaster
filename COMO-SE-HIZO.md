@@ -67,3 +67,13 @@ Detalle completo, arquitectura y pruebas en
 [barajas-v2/COMO-SE-HIZO.md](barajas-v2/COMO-SE-HIZO.md). Las carpetas
 y zips anteriores se conservan tal cual, y en el futuro se meterán
 más juegos sobre el mismo núcleo.
+
+## Barajas v3 (2026-12-23)
+
+Diez juegos: entran Tute, Chinchón, Pocha y Burro en
+`games/v3.lua`, menú principal rediseñado en rejilla 2×5 y
+melodías el doble de largas (32 s con frases que varían). Detalle
+completo, reglas de cada juego y pruebas en
+[barajas-v3/COMO-SE-HIZO.md](barajas-v3/COMO-SE-HIZO.md). Confirmado
+en RG40XX H/Knulli y publicado en canal y repo el 2026-12-23; en el
+futuro se meterán más juegos sobre el mismo núcleo.

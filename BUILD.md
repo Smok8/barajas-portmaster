@@ -34,3 +34,14 @@ release v2.1 se hace comprimiendo el contenido de `barajas-v2/` en la
 raíz del zip, sin el `COMO-SE-HIZO.md` de la carpeta. Antes de
 publicar: validador autoinstall de la casa y regresión LÖVE 640×480
 con mando falso recorriendo menú y los seis juegos.
+
+## Barajas v3 (diez juegos)
+
+La v3 vive en `barajas-v3/`: mismo núcleo que la v2.1 con un módulo
+más, `games/v3.lua` (Tute, Chinchón, Pocha y Burro), menú en
+rejilla 2×5 y temas de 32 s. El zip de la release v3 se hace
+comprimiendo el contenido de `barajas-v3/` en la raíz del zip, sin
+el `COMO-SE-HIZO.md` de la carpeta. Antes de publicar: validador
+autoinstall de la casa y regresión LÖVE 640×480 con mando falso
+(85 comprobaciones en local y en servidor ARM, con partidas
+completas de los cuatro juegos nuevos).

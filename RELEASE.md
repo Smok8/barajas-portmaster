@@ -1,3 +1,23 @@
+# Release v3 — Barajas v3 para PortMaster
+
+Diez juegos de baraja española en un solo paquete: los seis de la
+v2.1 (Mus, Mus del pueblo, Siete y media, Brisca, Escoba y
+Cinquillo) más **Tute**, **Chinchón**, **Pocha** y **Burro**, cada
+uno con modo guiado, clásico, ayuda y tema propio. Menú principal
+rediseñado en rejilla 2×5 con los diez a la vista, melodías el
+doble de largas (32 s, frases que varían) y la pantalla de carga
+retro de la v2.1 conservada. Opciones guardadas compatibles.
+
+| Zip | MD5 |
+|---|---|
+| `barajas-portmaster-v3.zip` | `80a98073ef00d6e6c74a308f4bd6cb1d` |
+
+Instalación: copia el zip en `ports/autoinstall`, abre PortMaster y
+se instala solo (runtime `love_11.5`). Probado en RG40XX H/Knulli;
+ROCKNIX sin probar. Las releases anteriores se conservan debajo.
+
+---
+
 # Release v2.1 — Barajas v2.1 para PortMaster
 
 Como la v2, con pantalla de carga retro al arrancar estilo
